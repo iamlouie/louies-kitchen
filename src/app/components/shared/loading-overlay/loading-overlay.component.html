@@ -1,0 +1,10 @@
+<div class="loading-overlay" *ngIf="isLoading">
+  <div class="loading-container">
+    <mat-spinner
+      class="loading-spinner"
+      [diameter]="getSpinnerSize()"
+      color="primary">
+    </mat-spinner>
+    <p class="loading-message">{{ loadingMessage }}</p>
+  </div>
+</div>

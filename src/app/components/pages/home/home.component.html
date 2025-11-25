@@ -1,0 +1,113 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Louie's Kitchen</h1>
+      <p class="hero-subtitle">Experience authentic flavors crafted with love</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" routerLink="/menu">
+          <mat-icon>restaurant_menu</mat-icon>
+          View Menu
+        </button>
+        <button mat-raised-button routerLink="/reservation">
+          <mat-icon>event_available</mat-icon>
+          Make Reservation
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content Container -->
+<div class="page-container">
+  
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <h2 class="section-title">Our Story</h2>
+    <p class="welcome-text">
+      At Louie's Kitchen, we believe in serving more than just food. Every dish tells a story of tradition, 
+      passion, and culinary excellence. From our carefully sourced ingredients to our time-honored recipes, 
+      we're committed to delivering an unforgettable dining experience.
+    </p>
+  </section>
+
+  <!-- Featured Items Section -->
+  <section class="featured-section">
+    <h2 class="section-title">Featured Dishes</h2>
+    <p class="section-subtitle">Discover our chef's special selections</p>
+    
+    <div class="featured-grid">
+      <mat-card class="featured-card" *ngFor="let item of featuredItems">
+        <div class="card-image-wrapper">
+          <img 
+            mat-card-image 
+            [src]="item.imageUrl || 'assets/placeholder-food.jpg'" 
+            [alt]="item.name"
+            class="featured-image">
+          <div class="price-badge">
+            ${{ item.price.toFixed(2) }}
+          </div>
+        </div>
+        
+        <mat-card-content>
+          <h3 class="item-name">{{ item.name }}</h3>
+          <p class="item-description">{{ item.description }}</p>
+        </mat-card-content>
+        
+        <mat-card-actions>
+          <button mat-button color="primary" [routerLink]="['/menu', item.id]">
+            <mat-icon>visibility</mat-icon>
+            View Details
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <div class="section-actions">
+      <button mat-raised-button color="primary" routerLink="/menu" class="view-all-button">
+        View Full Menu
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <mat-icon class="feature-icon">restaurant</mat-icon>
+        <h3 class="feature-title">Fresh Ingredients</h3>
+        <p class="feature-description">Locally sourced, always fresh</p>
+      </div>
+      
+      <div class="feature-card">
+        <mat-icon class="feature-icon">star</mat-icon>
+        <h3 class="feature-title">Top Rated</h3>
+        <p class="feature-description">Loved by our customers</p>
+      </div>
+      
+      <div class="feature-card">
+        <mat-icon class="feature-icon">schedule</mat-icon>
+        <h3 class="feature-title">Fast Service</h3>
+        <p class="feature-description">Quick preparation times</p>
+      </div>
+      
+      <div class="feature-card">
+        <mat-icon class="feature-icon">local_shipping</mat-icon>
+        <h3 class="feature-title">Delivery Available</h3>
+        <p class="feature-description">We deliver to your door</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2 class="cta-title">Ready to Dine?</h2>
+    <p class="cta-text">Reserve your table today and experience culinary excellence</p>
+    <button mat-raised-button color="accent" routerLink="/reservation" class="cta-button">
+      <mat-icon>event_available</mat-icon>
+      Make a Reservation
+    </button>
+  </section>
+
+</div>

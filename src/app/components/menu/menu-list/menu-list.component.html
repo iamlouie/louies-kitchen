@@ -1,0 +1,35 @@
+<!-- Category Filter Chips -->
+<div class="category-filter">
+  <mat-chip-set aria-label="Menu categories">
+    <mat-chip
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="filterByCategory(category)">
+      {{ category }}
+    </mat-chip>
+  </mat-chip-set>
+</div>
+
+<!-- Loading Spinner -->
+<div class="loading-container" *ngIf="isLoading">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading menu items...</p>
+</div>
+
+<!-- Menu Items Grid -->
+<div class="menu-grid" *ngIf="!isLoading && filteredItems.length > 0">
+  <app-menu-item-card
+    *ngFor="let item of filteredItems; trackBy: trackByItemId"
+    [menuItem]="item">
+  </app-menu-item-card>
+</div>
+
+<!-- Empty State -->
+<div class="empty-state" *ngIf="!isLoading && filteredItems.length === 0">
+  <mat-icon>restaurant_menu</mat-icon>
+  <h3>No items found</h3>
+  <p>Try selecting a different category</p>
+  <button mat-raised-button color="primary" (click)="filterByCategory('All')">
+    View All Items
+  </button>
+</div>

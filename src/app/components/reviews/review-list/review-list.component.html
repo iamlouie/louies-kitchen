@@ -1,0 +1,87 @@
+<!-- Filter & Sort Controls -->
+<div class="review-controls">
+  <mat-form-field class="sort-select">
+    <mat-label>Sort By</mat-label>
+    <mat-select [(value)]="sortBy" (selectionChange)="applyFilters()">
+      <mat-option value="recent">Most Recent</mat-option>
+      <mat-option value="rating-high">Highest Rating</mat-option>
+      <mat-option value="rating-low">Lowest Rating</mat-option>
+      <mat-option value="helpful">Most Helpful</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="filter-select">
+    <mat-label>Filter by Stars</mat-label>
+    <mat-select [(value)]="filterRating" (selectionChange)="applyFilters()">
+      <mat-option [value]="null">All Ratings</mat-option>
+      <mat-option [value]="5">5 Stars</mat-option>
+      <mat-option [value]="4">4 Stars</mat-option>
+      <mat-option [value]="3">3 Stars</mat-option>
+      <mat-option [value]="2">2 Stars</mat-option>
+      <mat-option [value]="1">1 Star</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!-- Loading Spinner -->
+<div class="loading-container" *ngIf="isLoading">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading reviews...</p>
+</div>
+
+<!-- Reviews Grid -->
+<div class="reviews-grid" *ngIf="!isLoading && filteredReviews.length > 0">
+  <mat-card class="review-card" *ngFor="let review of filteredReviews; trackBy: trackByReviewId">
+    <!-- Review Header -->
+    <mat-card-header>
+      <div class="review-header-content">
+        <div class="user-info">
+          <mat-icon class="user-avatar">account_circle</mat-icon>
+          <div class="user-details">
+            <h4 class="user-name">{{ review.userName }}</h4>
+            <p class="review-date">{{ formatDate(review.createdAt) }}</p>
+          </div>
+        </div>
+        
+        <div class="stars">
+          <mat-icon *ngFor="let star of getStarArray(review.rating)" [class.filled]="star === 1">
+            {{ star === 1 ? 'star' : 'star_border' }}
+          </mat-icon>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <!-- Review Content -->
+    <mat-card-content>
+      <p class="review-text">{{ review.comment }}</p>
+
+      <!-- Admin Response -->
+      <div class="admin-response" *ngIf="review.adminResponse">
+        <mat-icon>support_agent</mat-icon>
+        <div class="response-content">
+          <p class="response-label">Restaurant Response:</p>
+          <p class="response-text">{{ review.adminResponse }}</p>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <!-- Review Actions -->
+    <mat-card-actions>
+      <button 
+        mat-button 
+        color="primary"
+        (click)="markHelpful(review.id!)"
+        [disabled]="!review.id">
+        <mat-icon>thumb_up</mat-icon>
+        <span>Helpful ({{ review.helpfulCount || 0 }})</span>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<!-- Empty State -->
+<div class="empty-state" *ngIf="!isLoading && filteredReviews.length === 0">
+  <mat-icon>rate_review</mat-icon>
+  <h3>No reviews yet</h3>
+  <p>Be the first to leave a review!</p>
+</div>

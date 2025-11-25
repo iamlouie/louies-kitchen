@@ -1,0 +1,160 @@
+// ============================================
+// RESPONSIVE SNACKBAR STYLES
+// Material Snackbar overrides for mobile-friendly notifications
+// ============================================
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+// Base snackbar styles
+.custom-snackbar {
+  font-family: $font-family-base;
+  font-weight: map-get($font-weights, medium);
+  
+  .mat-mdc-snack-bar-label {
+    font-size: map-get($font-sizes, base);
+    line-height: map-get($line-heights, normal);
+  }
+  
+  .mat-mdc-button {
+    font-weight: map-get($font-weights, bold);
+  }
+}
+
+// Mobile styles - Full width at bottom
+.snackbar-mobile {
+  .mdc-snackbar__surface {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: spacing(2) spacing(3) !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    font-size: map-get($font-sizes, base) !important;
+    padding: spacing(1) 0 !important;
+  }
+  
+  .mat-mdc-button {
+    min-width: auto !important;
+    padding: spacing(1) spacing(2) !important;
+  }
+}
+
+// Tablet styles - Centered with medium width
+.snackbar-tablet {
+  .mdc-snackbar__surface {
+    min-width: 344px !important;
+    max-width: 500px !important;
+    border-radius: radius(base) !important;
+    padding: spacing(2) spacing(3) !important;
+  }
+}
+
+// Desktop styles - Right-aligned with fixed width
+.snackbar-desktop {
+  .mdc-snackbar__surface {
+    min-width: 344px !important;
+    max-width: 400px !important;
+    border-radius: radius(md) !important;
+    padding: spacing(2) spacing(3) !important;
+  }
+}
+
+// Success snackbar
+.snackbar-success {
+  .mdc-snackbar__surface {
+    background-color: var(--success) !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+}
+
+// Error snackbar
+.snackbar-error {
+  .mdc-snackbar__surface {
+    background-color: var(--error) !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+}
+
+// Warning snackbar
+.snackbar-warning {
+  .mdc-snackbar__surface {
+    background-color: var(--warning) !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+}
+
+// Info snackbar
+.snackbar-info {
+  .mdc-snackbar__surface {
+    background-color: var(--info) !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+}
+
+// Loading snackbar
+.snackbar-loading {
+  .mdc-snackbar__surface {
+    background-color: var(--neutral-800) !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    display: flex;
+    align-items: center;
+    gap: spacing(2);
+    
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Ensure proper z-index for snackbars
+.mat-mdc-snack-bar-container {
+  z-index: map-get($z-index, tooltip) !important;
+}

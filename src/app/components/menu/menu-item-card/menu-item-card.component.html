@@ -1,0 +1,60 @@
+<mat-card class="menu-item-card" (click)="viewDetails()">
+  <!-- Image Container with 16:9 Aspect Ratio -->
+  <div class="card-image-container">
+    <img
+      mat-card-image
+      [src]="menuItem.imageUrl || 'assets/placeholder-food.jpg'"
+      [alt]="menuItem.name"
+      class="card-image">
+    
+    <!-- Discount Badge -->
+    <div class="featured-badge" *ngIf="menuItem.discount">
+      <mat-icon>local_offer</mat-icon>
+      <span>{{ menuItem.discount.percentage }}% OFF</span>
+    </div>
+
+    <!-- Availability Badge -->
+    <div class="availability-badge" *ngIf="!menuItem.isAvailable">
+      <span>Unavailable</span>
+    </div>
+  </div>
+
+  <!-- Card Content -->
+  <mat-card-content>
+    <!-- Title & Price -->
+    <div class="card-header">
+      <h3 class="card-title">{{ menuItem.name }}</h3>
+      <p class="card-price">${{ menuItem.price.toFixed(2) }}</p>
+    </div>
+
+    <!-- Description -->
+    <p class="card-description">{{ menuItem.description }}</p>
+
+    <!-- Rating & Reviews -->
+    <div class="card-rating" *ngIf="menuItem.ratings">
+      <div class="stars">
+        <mat-icon *ngFor="let star of getStarArray()" [class.filled]="star === 1">
+          {{ star === 1 ? 'star' : 'star_border' }}
+        </mat-icon>
+      </div>
+      <span class="rating-text">{{ menuItem.ratings.toFixed(1) }}</span>
+      <span class="review-count">({{ menuItem.reviewCount || 0 }})</span>
+    </div>
+
+    <!-- Dietary Tags -->
+    <div class="dietary-tags" *ngIf="menuItem.dietaryTags && menuItem.dietaryTags.length > 0">
+      <mat-chip *ngFor="let tag of menuItem.dietaryTags.slice(0, 3)">
+        <mat-icon>{{ getDietaryIcon(tag) }}</mat-icon>
+        <span>{{ tag }}</span>
+      </mat-chip>
+    </div>
+  </mat-card-content>
+
+  <!-- Card Actions -->
+  <mat-card-actions>
+    <button mat-button color="primary" (click)="viewDetails(); $event.stopPropagation()">
+      <mat-icon>visibility</mat-icon>
+      View Details
+    </button>
+  </mat-card-actions>
+</mat-card>

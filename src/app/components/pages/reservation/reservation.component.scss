@@ -1,0 +1,64 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================
+// RESERVATION PAGE
+// ============================================
+.reservation-page {
+  min-height: 100vh;
+  background: var(--neutral-100);
+  padding: spacing(2);
+
+  @include breakpoint-up(md) {
+    padding: spacing(4);
+  }
+}
+
+// ============================================
+// PAGE HEADER
+// ============================================
+.page-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto spacing(4);
+  padding: spacing(4) 0;
+
+  @include breakpoint-up(md) {
+    margin-bottom: spacing(6);
+    padding: spacing(6) 0;
+  }
+}
+
+.page-title {
+  margin: 0 0 spacing(2) 0;
+  color: var(--text-primary);
+  font-weight: 700;
+  
+  // Mobile: 28px
+  font-size: 28px;
+
+  // Desktop: 36px
+  @include breakpoint-up(md) {
+    font-size: 36px;
+  }
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+
+  @include breakpoint-up(md) {
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// FORM CONTAINER - CENTERED MAX 800PX
+// ============================================
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  
+  // Form component handles its own card styling
+}

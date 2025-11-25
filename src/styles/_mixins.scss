@@ -1,0 +1,335 @@
+// ============================================
+// RESPONSIVE MIXINS & UTILITIES
+// ============================================
+@use './variables' as *;
+
+// ============================================
+// BREAKPOINT MIXINS
+// ============================================
+
+// Media query for minimum width
+@mixin breakpoint-up($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+// Media query for maximum width
+@mixin breakpoint-down($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+  @if $value {
+    @media (max-width: calc($value - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+// Media query between two breakpoints
+@mixin breakpoint-between($lower, $upper) {
+  $lower-value: map-get($breakpoints, $lower);
+  $upper-value: map-get($breakpoints, $upper);
+  @if $lower-value and $upper-value {
+    @media (min-width: $lower-value) and (max-width: calc($upper-value - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$lower} or #{$upper}";
+  }
+}
+
+// Mobile first (same as breakpoint-up)
+@mixin mobile-first($breakpoint) {
+  @include breakpoint-up($breakpoint) {
+    @content;
+  }
+}
+
+// Desktop first (same as breakpoint-down)
+@mixin desktop-first($breakpoint) {
+  @include breakpoint-down($breakpoint) {
+    @content;
+  }
+}
+
+// ============================================
+// COMMON RESPONSIVE PATTERNS
+// ============================================
+
+// Responsive column layout
+@mixin responsive-columns($mobile: 1, $tablet: 2, $desktop: 3, $wide: 4) {
+  display: grid;
+  gap: spacing(3);
+  grid-template-columns: repeat($mobile, 1fr);
+
+  @include breakpoint-up(sm) {
+    grid-template-columns: repeat($tablet, 1fr);
+  }
+
+  @include breakpoint-up(md) {
+    grid-template-columns: repeat($desktop, 1fr);
+  }
+
+  @include breakpoint-up(xl) {
+    grid-template-columns: repeat($wide, 1fr);
+  }
+}
+
+// Container with max-width
+@mixin container($padding: spacing(3)) {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $padding;
+  padding-right: $padding;
+
+  @each $breakpoint, $max-width in $container-max-widths {
+    @include breakpoint-up($breakpoint) {
+      max-width: $max-width;
+    }
+  }
+}
+
+// Responsive padding
+@mixin responsive-padding($mobile, $tablet: null, $desktop: null) {
+  padding: $mobile;
+
+  @if $tablet {
+    @include breakpoint-up(sm) {
+      padding: $tablet;
+    }
+  }
+
+  @if $desktop {
+    @include breakpoint-up(md) {
+      padding: $desktop;
+    }
+  }
+}
+
+// Responsive margin
+@mixin responsive-margin($mobile, $tablet: null, $desktop: null) {
+  margin: $mobile;
+
+  @if $tablet {
+    @include breakpoint-up(sm) {
+      margin: $tablet;
+    }
+  }
+
+  @if $desktop {
+    @include breakpoint-up(md) {
+      margin: $desktop;
+    }
+  }
+}
+
+// ============================================
+// LAYOUT MIXINS
+// ============================================
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Grid utilities
+@mixin grid-auto-fit($min-width: 250px, $gap: spacing(3)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+@mixin grid-auto-fill($min-width: 250px, $gap: spacing(3)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// ============================================
+// CARD & SURFACE MIXINS
+// ============================================
+
+@mixin card($padding: spacing(3), $radius: radius(lg)) {
+  background: var(--surface);
+  border-radius: $radius;
+  box-shadow: shadow(card);
+  padding: $padding;
+  transition: map-get($transitions, base);
+
+  &:hover {
+    box-shadow: shadow(md);
+    transform: translateY(-2px);
+  }
+}
+
+@mixin elevated-surface($level: 1) {
+  background: var(--surface-elevated);
+  @if $level == 1 {
+    box-shadow: shadow(sm);
+  } @else if $level == 2 {
+    box-shadow: shadow(md);
+  } @else if $level == 3 {
+    box-shadow: shadow(lg);
+  } @else {
+    box-shadow: shadow(xl);
+  }
+}
+
+// ============================================
+// TEXT & TYPOGRAPHY MIXINS
+// ============================================
+
+@mixin text-ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin heading($size: 2xl, $weight: bold) {
+  font-family: $font-family-heading;
+  font-size: map-get($font-sizes, $size);
+  font-weight: map-get($font-weights, $weight);
+  line-height: map-get($line-heights, tight);
+  color: var(--text-primary);
+}
+
+@mixin body-text($size: base, $weight: regular) {
+  font-family: $font-family-base;
+  font-size: map-get($font-sizes, $size);
+  font-weight: map-get($font-weights, $weight);
+  line-height: map-get($line-heights, normal);
+  color: var(--text-primary);
+}
+
+// ============================================
+// UTILITY MIXINS
+// ============================================
+
+@mixin aspect-ratio($width, $height) {
+  aspect-ratio: $width / $height;
+  @supports not (aspect-ratio: 1) {
+    position: relative;
+    &::before {
+      content: '';
+      display: block;
+      padding-top: calc(#{$height} / #{$width} * 100%);
+    }
+    & > * {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $color;
+    pointer-events: none;
+  }
+}
+
+@mixin scrollbar($width: 8px, $track-color: var(--neutral-200), $thumb-color: var(--neutral-400)) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: radius(full);
+    &:hover {
+      background: var(--neutral-500);
+    }
+  }
+}
+
+// ============================================
+// ANIMATION MIXINS
+// ============================================
+
+@mixin transition($properties...) {
+  $transitions: ();
+  @each $property in $properties {
+    $transitions: append($transitions, $property map-get($transitions, base), comma);
+  }
+  transition: $transitions;
+}
+
+@mixin animate-fade-in($duration: 0.3s) {
+  animation: fadeIn $duration ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin animate-slide-up($duration: 0.3s) {
+  animation: slideUp $duration ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

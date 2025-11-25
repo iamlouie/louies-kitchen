@@ -1,0 +1,248 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================
+// SUCCESS PAGE
+// ============================================
+.success-page {
+  min-height: 100vh;
+  background: var(--neutral-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: spacing(2);
+
+  @include breakpoint-up(md) {
+    padding: spacing(4);
+  }
+}
+
+.success-container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+// ============================================
+// SUCCESS ICON
+// ============================================
+.success-icon {
+  margin-bottom: spacing(3);
+
+  mat-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: var(--success);
+    animation: scaleIn 0.5s ease-out;
+
+    @include breakpoint-up(md) {
+      font-size: 100px;
+      width: 100px;
+      height: 100px;
+    }
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// ============================================
+// SUCCESS MESSAGE
+// ============================================
+.success-title {
+  margin: 0 0 spacing(2) 0;
+  color: var(--text-primary);
+  font-weight: 700;
+  
+  // Mobile: 28px
+  font-size: 28px;
+
+  // Desktop: 36px
+  @include breakpoint-up(md) {
+    font-size: 36px;
+  }
+}
+
+.success-subtitle {
+  margin: 0 0 spacing(4) 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+
+  @include breakpoint-up(md) {
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// CONFIRMATION CARD
+// ============================================
+.confirmation-card {
+  box-shadow: rgba(0, 0, 0, 0.07) 0 4px 12px;
+  border-radius: radius(lg);
+  margin-bottom: spacing(4);
+  text-align: left;
+
+  @include breakpoint-up(md) {
+    margin-bottom: spacing(5);
+  }
+}
+
+mat-card-header {
+  margin-bottom: spacing(3);
+  
+  mat-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+
+    @include breakpoint-up(md) {
+      font-size: 22px;
+    }
+  }
+}
+
+mat-card-content {
+  padding-top: spacing(2);
+}
+
+// ============================================
+// DETAIL ROWS
+// ============================================
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: spacing(2) 0;
+  border-bottom: 1px solid var(--neutral-200);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  // Mobile: Stack on very small screens
+  @media (max-width: 599px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: spacing(1);
+  }
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+
+  @include breakpoint-up(md) {
+    font-size: 15px;
+  }
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+
+  @include breakpoint-up(md) {
+    font-size: 16px;
+  }
+}
+
+.confirmation-code {
+  font-family: 'Courier New', monospace;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: spacing(0.5) spacing(1.5);
+  border-radius: radius(base);
+  font-size: 16px;
+  letter-spacing: 1px;
+
+  @include breakpoint-up(md) {
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// INFO MESSAGE
+// ============================================
+.info-message {
+  display: flex;
+  gap: spacing(2);
+  background: var(--info-light);
+  border-left: 4px solid var(--info);
+  padding: spacing(2);
+  border-radius: radius(base);
+  margin-top: spacing(3);
+
+  @include breakpoint-up(md) {
+    padding: spacing(3);
+  }
+
+  mat-icon {
+    color: var(--info);
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+
+    @include breakpoint-up(md) {
+      font-size: 15px;
+    }
+  }
+}
+
+// ============================================
+// ACTION BUTTONS - RESPONSIVE
+// ============================================
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+
+  // Desktop: Horizontal layout
+  @include breakpoint-up(sm) {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: spacing(1);
+    padding: spacing(1.5) spacing(3);
+    font-size: 15px;
+    font-weight: 500;
+    
+    // Mobile: 100% width
+    width: 100%;
+
+    // Desktop: Auto width
+    @include breakpoint-up(sm) {
+      width: auto;
+      min-width: 180px;
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

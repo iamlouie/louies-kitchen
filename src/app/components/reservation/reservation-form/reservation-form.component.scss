@@ -1,0 +1,263 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================
+// RESERVATION FORM CARD
+// ============================================
+.reservation-form-card {
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: rgba(0, 0, 0, 0.07) 0 4px 12px;
+  border-radius: radius(lg);
+  padding: spacing(2);
+
+  @include breakpoint-up(md) {
+    padding: spacing(4);
+  }
+}
+
+// ============================================
+// CARD HEADER
+// ============================================
+mat-card-header {
+  margin-bottom: spacing(3);
+
+  @include breakpoint-up(md) {
+    margin-bottom: spacing(4);
+  }
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  color: var(--primary);
+  
+  // Mobile: 20px
+  font-size: 20px;
+  font-weight: 600;
+
+  // Desktop: 24px
+  @include breakpoint-up(md) {
+    font-size: 24px;
+  }
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+
+    @include breakpoint-up(md) {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+// ============================================
+// FORM SECTIONS
+// ============================================
+.form-section {
+  margin-bottom: spacing(4);
+
+  @include breakpoint-up(md) {
+    margin-bottom: spacing(5);
+  }
+}
+
+.section-title {
+  margin: 0 0 spacing(3) 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  padding-bottom: spacing(1);
+  border-bottom: 2px solid var(--primary);
+  
+  // Mobile: 16px
+  font-size: 16px;
+
+  // Desktop: 18px
+  @include breakpoint-up(md) {
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// FORM ROW - RESPONSIVE GRID
+// ============================================
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+  margin-bottom: spacing(2);
+
+  // Mobile: Full width fields
+  mat-form-field {
+    width: 100%;
+  }
+
+  // Desktop: Two columns
+  &.two-columns {
+    @include breakpoint-up(md) {
+      flex-direction: row;
+      gap: spacing(3);
+
+      mat-form-field {
+        flex: 1;
+      }
+    }
+  }
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+// ============================================
+// FORM FIELD STYLING
+// ============================================
+mat-form-field {
+  // Mobile: 14px
+  font-size: 14px;
+
+  // Desktop: 15px
+  @include breakpoint-up(md) {
+    font-size: 15px;
+  }
+
+  mat-icon {
+    color: var(--primary);
+    margin-right: spacing(1);
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: var(--surface);
+  }
+
+  ::ng-deep .mat-mdc-form-field-focus-overlay {
+    background-color: transparent;
+  }
+}
+
+// ============================================
+// FORM ACTIONS - RESPONSIVE BUTTONS
+// ============================================
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+  margin-top: spacing(4);
+
+  // Desktop: Horizontal layout
+  @include breakpoint-up(sm) {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: spacing(1);
+    padding: spacing(1.5) spacing(3);
+    
+    // Mobile: 100% width, 14px
+    width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+
+    // Desktop: Auto width, 15px
+    @include breakpoint-up(sm) {
+      width: auto;
+      min-width: 180px;
+    }
+
+    @include breakpoint-up(md) {
+      font-size: 15px;
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+
+      @include breakpoint-up(md) {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .reset-button {
+    // Mobile: Order last
+    order: 2;
+
+    // Desktop: Order first
+    @include breakpoint-up(sm) {
+      order: 1;
+    }
+  }
+
+  .submit-button {
+    // Mobile: Order first (prominent)
+    order: 1;
+
+    // Desktop: Order last
+    @include breakpoint-up(sm) {
+      order: 2;
+    }
+  }
+}
+
+// ============================================
+// DATE PICKER RESPONSIVENESS
+// ============================================
+::ng-deep .mat-datepicker-content {
+  // Mobile: Smaller calendar
+  @include breakpoint-down(sm) {
+    .mat-calendar {
+      width: 280px;
+      height: auto;
+    }
+  }
+
+  // Tablet & Desktop: Standard size
+  @include breakpoint-up(sm) {
+    .mat-calendar {
+      width: 320px;
+    }
+  }
+}
+
+// ============================================
+// SELECT DROPDOWN RESPONSIVENESS
+// ============================================
+::ng-deep .mat-mdc-select-panel {
+  // Mobile: Full width
+  @include breakpoint-down(sm) {
+    max-width: 90vw !important;
+  }
+
+  // Desktop: Standard width
+  @include breakpoint-up(md) {
+    min-width: 280px;
+  }
+}
+
+// ============================================
+// TEXTAREA
+// ============================================
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  
+  @include breakpoint-up(md) {
+    min-height: 100px;
+  }
+}

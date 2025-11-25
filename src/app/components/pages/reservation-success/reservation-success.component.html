@@ -1,0 +1,52 @@
+<div class="success-page">
+  <div class="success-container">
+    
+    <!-- Success Icon -->
+    <div class="success-icon">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+
+    <!-- Success Message -->
+    <h1 class="success-title">Reservation Confirmed!</h1>
+    <p class="success-subtitle">Thank you for choosing Louie's Kitchen</p>
+
+    <!-- Confirmation Card -->
+    <mat-card class="confirmation-card">
+      <mat-card-header>
+        <mat-card-title>Booking Details</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="detail-row">
+          <span class="detail-label">Confirmation Code:</span>
+          <span class="detail-value confirmation-code">{{ confirmationCode }}</span>
+        </div>
+
+        <div class="detail-row" *ngIf="reservationId">
+          <span class="detail-label">Reservation ID:</span>
+          <span class="detail-value">{{ reservationId }}</span>
+        </div>
+
+        <div class="info-message">
+          <mat-icon>info</mat-icon>
+          <p>A confirmation email has been sent to your email address. 
+             Please save your confirmation code for reference.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button mat-raised-button routerLink="/">
+        <mat-icon>home</mat-icon>
+        Back to Home
+      </button>
+      
+      <button mat-raised-button color="primary" routerLink="/menu">
+        <mat-icon>restaurant_menu</mat-icon>
+        View Menu
+      </button>
+    </div>
+
+  </div>
+</div>

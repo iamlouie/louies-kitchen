@@ -1,0 +1,328 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// ============================================
+// REVIEW CONTROLS
+// ============================================
+.review-controls {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+  margin-bottom: spacing(4);
+
+  // Tablet & Desktop: Horizontal layout
+  @include breakpoint-up(sm) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  mat-form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+// ============================================
+// LOADING STATE
+// ============================================
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: spacing(8) spacing(2);
+  gap: spacing(3);
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+
+    @include breakpoint-up(md) {
+      font-size: 15px;
+    }
+  }
+}
+
+// ============================================
+// REVIEWS GRID - RESPONSIVE
+// ============================================
+.reviews-grid {
+  display: grid;
+  gap: spacing(3);
+  
+  // Mobile: 1 column
+  grid-template-columns: 1fr;
+
+  // Tablet: 2 columns
+  @include breakpoint-up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  // Desktop: 2 columns (reviews need more space)
+  @include breakpoint-up(lg) {
+    gap: spacing(4);
+  }
+}
+
+// ============================================
+// REVIEW CARD - RESPONSIVE
+// ============================================
+.review-card {
+  width: 100%;
+  box-shadow: rgba(0, 0, 0, 0.07) 0 4px 12px;
+  border-radius: radius(md);
+  padding: spacing(2);
+  margin-bottom: spacing(2);
+
+  @include breakpoint-up(md) {
+    padding: spacing(3);
+  }
+}
+
+// ============================================
+// REVIEW HEADER
+// ============================================
+mat-card-header {
+  padding: 0 0 spacing(2) 0;
+  margin-bottom: spacing(2);
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.review-header-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+
+  @include breakpoint-up(sm) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+}
+
+.user-avatar {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: var(--primary);
+
+  @include breakpoint-up(md) {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  
+  // Mobile: 15px
+  font-size: 15px;
+
+  // Desktop: 17px
+  @include breakpoint-up(md) {
+    font-size: 17px;
+  }
+}
+
+.review-date {
+  margin: 0;
+  color: var(--text-secondary);
+  
+  // Mobile: 12px
+  font-size: 12px;
+
+  // Desktop: 13px
+  @include breakpoint-up(md) {
+    font-size: 13px;
+  }
+}
+
+.stars {
+  display: flex;
+  gap: spacing(0.5);
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: var(--neutral-400);
+
+    &.filled {
+      color: var(--warning);
+    }
+
+    @include breakpoint-up(md) {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+// ============================================
+// REVIEW CONTENT
+// ============================================
+mat-card-content {
+  padding: spacing(2) 0;
+}
+
+.review-text {
+  margin: 0 0 spacing(2) 0;
+  color: var(--text-primary);
+  line-height: 1.6;
+  
+  // Mobile: 14px
+  font-size: 14px;
+
+  // Desktop: 15px
+  @include breakpoint-up(md) {
+    font-size: 15px;
+  }
+}
+
+// ============================================
+// ADMIN RESPONSE
+// ============================================
+.admin-response {
+  background: var(--neutral-100);
+  border-left: 4px solid var(--primary);
+  padding: spacing(2);
+  border-radius: radius(base);
+  margin-top: spacing(2);
+  display: flex;
+  gap: spacing(2);
+
+  @include breakpoint-up(md) {
+    padding: spacing(3);
+  }
+
+  mat-icon {
+    color: var(--primary);
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .response-content {
+    flex: 1;
+  }
+
+  .response-label {
+    margin: 0 0 spacing(1) 0;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+
+    @include breakpoint-up(md) {
+      font-size: 14px;
+    }
+  }
+
+  .response-text {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.5;
+
+    @include breakpoint-up(md) {
+      font-size: 14px;
+    }
+  }
+}
+
+// ============================================
+// REVIEW ACTIONS
+// ============================================
+mat-card-actions {
+  padding: spacing(2) 0 0 0;
+  border-top: 1px solid var(--neutral-200);
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: spacing(1);
+    
+    // Mobile: 14px
+    font-size: 14px;
+
+    // Desktop: 15px
+    @include breakpoint-up(md) {
+      font-size: 15px;
+    }
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+
+      @include breakpoint-up(md) {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+
+// ============================================
+// EMPTY STATE
+// ============================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: spacing(8) spacing(2);
+  text-align: center;
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--text-disabled);
+    margin-bottom: spacing(2);
+
+    @include breakpoint-up(md) {
+      font-size: 80px;
+      width: 80px;
+      height: 80px;
+    }
+  }
+
+  h3 {
+    margin: 0 0 spacing(1) 0;
+    color: var(--text-primary);
+    font-size: 20px;
+
+    @include breakpoint-up(md) {
+      font-size: 24px;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+
+    @include breakpoint-up(md) {
+      font-size: 15px;
+    }
+  }
+}
